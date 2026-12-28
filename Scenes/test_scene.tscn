@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://g2xeu1bkyjjc"]
 
 [ext_resource type="PackedScene" uid="uid://dlw0elum1flll" path="res://Christmas Game Jam/Art/Tiled_Files/Tiled_Maps/Test_Level.tmx" id="1_fb2bl"]
+[ext_resource type="PackedScene" uid="uid://d3kpo1gid2uqo" path="res://Christmas Game Jam/Scenes/player.tscn" id="2_fueqv"]
 
 [node name="Test Scene" type="Node2D" unique_id=109961599]
 
 [node name="Test_Level" parent="." unique_id=1933828108 instance=ExtResource("1_fb2bl")]
+
+[node name="Player" parent="." unique_id=195425166 instance=ExtResource("2_fueqv")]
+position = Vector2(29, 33)
