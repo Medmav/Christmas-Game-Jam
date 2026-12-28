@@ -1,0 +1,204 @@
+[gd_scene format=3 uid="uid://d3kpo1gid2uqo"]
+
+[ext_resource type="Script" uid="uid://c03swatkmmtv1" path="res://Christmas Game Jam/Scripts/player_controller.gd" id="1_cb4w1"]
+[ext_resource type="Script" uid="uid://cdle2rckc41hm" path="res://Christmas Game Jam/Scripts/player_animator.gd" id="1_x8y6f"]
+[ext_resource type="Script" uid="uid://diui545jtyepp" path="res://Christmas Game Jam/Scripts/state_machine.gd" id="2_xyshe"]
+[ext_resource type="Texture2D" uid="uid://cptuhl8tu45sw" path="res://Christmas Game Jam/Art/Sprites/Player_Sprite_Sheet.png" id="3_asm88"]
+[ext_resource type="Script" uid="uid://lj2vyyuwaxgm" path="res://Christmas Game Jam/Scripts/player_run.gd" id="4_tj00d"]
+[ext_resource type="Script" uid="uid://yfgu1d6t3gn4" path="res://Christmas Game Jam/Scripts/player_idle.gd" id="5_gtvpu"]
+[ext_resource type="Script" uid="uid://do8unh6wi1dvv" path="res://Christmas Game Jam/Scripts/player_throw.gd" id="6_pr5l3"]
+[ext_resource type="Script" uid="uid://dt2b7ciye4ehl" path="res://Christmas Game Jam/Scripts/player_interact.gd" id="7_asm88"]
+[ext_resource type="PackedScene" uid="uid://c4u5a81vpca44" path="res://Christmas Game Jam/Scenes/hitbox_component.tscn" id="8_w0i7p"]
+[ext_resource type="PackedScene" uid="uid://dgdyrqrss3epr" path="res://Christmas Game Jam/Scenes/health_component.tscn" id="9_5etrn"]
+[ext_resource type="Script" uid="uid://b3bskw6mtko6p" path="res://Christmas Game Jam/Scripts/player_camera.gd" id="11_w0i7p"]
+[ext_resource type="Texture2D" uid="uid://dtv0c8irmaaqw" path="res://Christmas Game Jam/Art/Sprites/Throw_Meter_Sprite_Sheet.png" id="12_5etrn"]
+
+[sub_resource type="Animation" id="Animation_w0i7p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 32, 32)]
+}
+
+[sub_resource type="Animation" id="Animation_5etrn"]
+resource_name = "player_idle"
+length = 0.50000834
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.4166667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Rect2(0, 0, 32, 32), Rect2(32, 0, 32, 32), Rect2(64, 0, 32, 32), Rect2(96, 0, 32, 32), Rect2(128, 0, 32, 32), Rect2(160, 0, 32, 32)]
+}
+
+[sub_resource type="Animation" id="Animation_5x1xe"]
+resource_name = "player_run"
+length = 0.66667503
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.4166667, 0.5, 0.5833334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(192, 0, 32, 32), Rect2(224, 0, 32, 32), Rect2(256, 0, 32, 32), Rect2(288, 0, 32, 32), Rect2(320, 0, 32, 32), Rect2(352, 0, 32, 32), Rect2(384, 0, 32, 32), Rect2(416, 0, 32, 32)]
+}
+
+[sub_resource type="Animation" id="Animation_r7v81"]
+resource_name = "player_throw"
+length = 0.3333417
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player:region_rect")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(448, 0, 32, 32), Rect2(480, 0, 32, 32), Rect2(512, 0, 32, 32), Rect2(544, 0, 32, 32)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w6crb"]
+_data = {
+&"RESET": SubResource("Animation_w0i7p"),
+&"player_idle": SubResource("Animation_5etrn"),
+&"player_run": SubResource("Animation_5x1xe"),
+&"player_throw": SubResource("Animation_r7v81")
+}
+
+[sub_resource type="Animation" id="Animation_w6crb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Throw Meter:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_1ha5h"]
+resource_name = "throw_meter_charge"
+length = 1.2916709
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Throw Meter:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.041666668, 0.083333336, 0.125, 0.16666667, 0.20833334, 0.25, 0.2916667, 0.33333334, 0.375, 0.4166667, 0.45833334, 0.5, 0.5416667, 0.5833334, 0.625, 0.6666667, 0.7083334, 0.75, 0.7916667, 0.8333334, 0.875, 0.9166667, 0.9583334, 1, 1.0416667, 1.0833334, 1.125, 1.1666667, 1.2083334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_46iiw"]
+_data = {
+&"RESET": SubResource("Animation_w6crb"),
+&"throw_meter_charge": SubResource("Animation_1ha5h")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gtvpu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5x1xe"]
+
+[node name="Player" type="CharacterBody2D" unique_id=195425166]
+script = ExtResource("1_cb4w1")
+run_max_speed = 100
+run_acceleration = 600
+
+[node name="Player Animator" type="Node2D" parent="." unique_id=1343258512 node_paths=PackedStringArray("anim", "state_machine", "sprite", "player")]
+script = ExtResource("1_x8y6f")
+anim = NodePath("AnimationPlayer")
+state_machine = NodePath("../State Machine")
+sprite = NodePath("Player")
+player = NodePath("..")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player Animator" unique_id=1436208519]
+libraries/ = SubResource("AnimationLibrary_w6crb")
+
+[node name="Player" type="Sprite2D" parent="Player Animator" unique_id=1093924303]
+texture_filter = 1
+texture = ExtResource("3_asm88")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="State Machine" type="Node" parent="." unique_id=2043392078 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_xyshe")
+initial_state = NodePath("player_idle")
+
+[node name="player_run" type="Node" parent="State Machine" unique_id=85939248 node_paths=PackedStringArray("player")]
+script = ExtResource("4_tj00d")
+player = NodePath("../..")
+
+[node name="player_idle" type="Node" parent="State Machine" unique_id=41063650 node_paths=PackedStringArray("player")]
+script = ExtResource("5_gtvpu")
+player = NodePath("../..")
+
+[node name="player_throw" type="Node" parent="State Machine" unique_id=1181469796 node_paths=PackedStringArray("player", "anim", "throw_meter_sprite")]
+script = ExtResource("6_pr5l3")
+player = NodePath("../..")
+anim = NodePath("Throw Meter Anim/Throw Meter Animation")
+throw_meter_sprite = NodePath("Throw Meter Anim/Throw Meter")
+max_throw_distance = 20
+
+[node name="Throw Meter Anim" type="Node2D" parent="State Machine/player_throw" unique_id=272416881]
+
+[node name="Throw Meter Animation" type="AnimationPlayer" parent="State Machine/player_throw/Throw Meter Anim" unique_id=404027797]
+libraries/ = SubResource("AnimationLibrary_46iiw")
+
+[node name="Throw Meter" type="Sprite2D" parent="State Machine/player_throw/Throw Meter Anim" unique_id=177300325]
+texture_filter = 1
+position = Vector2(0, -20)
+texture = ExtResource("12_5etrn")
+hframes = 30
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="player_interact" type="Node" parent="State Machine" unique_id=1788794442]
+script = ExtResource("7_asm88")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2066600941]
+shape = SubResource("RectangleShape2D_gtvpu")
+
+[node name="Hitbox Component" parent="." unique_id=708150800 node_paths=PackedStringArray("health") instance=ExtResource("8_w0i7p")]
+health = NodePath("../Health Component")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox Component" unique_id=1741368648]
+shape = SubResource("RectangleShape2D_5x1xe")
+
+[node name="Health Component" parent="." unique_id=1227499242 instance=ExtResource("9_5etrn")]
+MAX_HEALTH = 3
+
+[node name="Player Camera" type="Camera2D" parent="." unique_id=596994777 node_paths=PackedStringArray("player")]
+script = ExtResource("11_w0i7p")
+player = NodePath("..")

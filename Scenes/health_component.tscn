@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dgdyrqrss3epr"]
+
+[ext_resource type="Script" uid="uid://h8kslfg7q1yt" path="res://Christmas Game Jam/Scripts/health_component.gd" id="1_2k05s"]
+
+[node name="Health Component" type="Node2D" unique_id=1227499242]
+script = ExtResource("1_2k05s")

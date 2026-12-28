@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c4u5a81vpca44"]
+
+[ext_resource type="Script" uid="uid://c5hyc8qc64t1u" path="res://Christmas Game Jam/Scripts/hitbox_component.gd" id="1_8ox47"]
+
+[node name="Hitbox Component" type="Area2D" unique_id=708150800]
+script = ExtResource("1_8ox47")
