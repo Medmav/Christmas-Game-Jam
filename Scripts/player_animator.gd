@@ -28,3 +28,15 @@ func force_play_anim(anim_name : String):
 	uninterruptible_anim = true
 	await get_tree().create_timer(anim.current_animation_length).timeout
 	uninterruptible_anim = false
+
+#region Throw Animations
+func _on_pause_throw_anim() -> void:
+	anim.play("player_throw")
+	await get_tree().create_timer(0.05).timeout
+	anim.pause()
+	uninterruptible_anim = true
+
+func _on_play_throw_anim() -> void:
+	force_play_anim("player_throw")
+
+#endregion
