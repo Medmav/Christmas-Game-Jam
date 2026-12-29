@@ -90,6 +90,10 @@ _data = {
 &"player_throw": SubResource("Animation_r7v81")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gtvpu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5x1xe"]
+
 [sub_resource type="Animation" id="Animation_w6crb"]
 length = 0.001
 tracks/0/type = "value"
@@ -128,9 +132,12 @@ _data = {
 &"throw_meter_charge": SubResource("Animation_1ha5h")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gtvpu"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5x1xe"]
+[sub_resource type="Curve2D" id="Curve2D_5etrn"]
+bake_interval = 29.78
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 7, 7, 0, 0, 0, 0, 17, -10, 0, 0, 0, 0, 27, 7)
+}
+point_count = 3
 
 [node name="Player" type="CharacterBody2D" unique_id=195425166]
 script = ExtResource("1_cb4w1")
@@ -165,24 +172,16 @@ player = NodePath("../..")
 script = ExtResource("5_gtvpu")
 player = NodePath("../..")
 
-[node name="player_throw" type="Node" parent="State Machine" unique_id=1181469796 node_paths=PackedStringArray("player", "anim", "throw_meter_sprite")]
+[node name="player_throw" type="Node" parent="State Machine" unique_id=1181469796 node_paths=PackedStringArray("player", "anim", "throw_meter_sprite", "throw_path", "treat_follow", "player_sprite")]
 script = ExtResource("6_pr5l3")
 player = NodePath("../..")
-anim = NodePath("Throw Meter Anim/Throw Meter Animation")
-throw_meter_sprite = NodePath("Throw Meter Anim/Throw Meter")
-max_throw_distance = 20
-
-[node name="Throw Meter Anim" type="Node2D" parent="State Machine/player_throw" unique_id=272416881]
-
-[node name="Throw Meter Animation" type="AnimationPlayer" parent="State Machine/player_throw/Throw Meter Anim" unique_id=404027797]
-libraries/ = SubResource("AnimationLibrary_46iiw")
-
-[node name="Throw Meter" type="Sprite2D" parent="State Machine/player_throw/Throw Meter Anim" unique_id=177300325]
-texture_filter = 1
-position = Vector2(0, -20)
-texture = ExtResource("12_5etrn")
-hframes = 30
-region_rect = Rect2(0, 0, 32, 32)
+anim = NodePath("../../Throw Nodes/Throw Meter Anim/Throw Meter Animation")
+throw_meter_sprite = NodePath("../../Throw Nodes/Throw Meter Anim/Throw Meter")
+throw_path = NodePath("../../Throw Nodes/Treat Path")
+treat_follow = NodePath("../../Throw Nodes/Treat Path/PathFollow2D")
+player_sprite = NodePath("../../Player Animator/Player")
+max_throw_distance = 100
+max_throw_height = -20
 
 [node name="player_interact" type="Node" parent="State Machine" unique_id=1788794442]
 script = ExtResource("7_asm88")
@@ -202,3 +201,28 @@ MAX_HEALTH = 3
 [node name="Player Camera" type="Camera2D" parent="." unique_id=596994777 node_paths=PackedStringArray("player")]
 script = ExtResource("11_w0i7p")
 player = NodePath("..")
+
+[node name="Throw Nodes" type="Node2D" parent="." unique_id=462632160]
+
+[node name="Throw Meter Anim" type="Node2D" parent="Throw Nodes" unique_id=272416881]
+
+[node name="Throw Meter Animation" type="AnimationPlayer" parent="Throw Nodes/Throw Meter Anim" unique_id=404027797]
+libraries/ = SubResource("AnimationLibrary_46iiw")
+
+[node name="Throw Meter" type="Sprite2D" parent="Throw Nodes/Throw Meter Anim" unique_id=177300325]
+visible = false
+texture_filter = 1
+position = Vector2(0, -20)
+texture = ExtResource("12_5etrn")
+hframes = 30
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Treat Path" type="Path2D" parent="Throw Nodes" unique_id=416809947]
+curve = SubResource("Curve2D_5etrn")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Throw Nodes/Treat Path" unique_id=1356087075]
+position = Vector2(7, 7)
+rotation = -1.0390723
+
+[connection signal="pause_throw_anim" from="State Machine/player_throw" to="Player Animator" method="_on_pause_throw_anim"]
+[connection signal="play_throw_anim" from="State Machine/player_throw" to="Player Animator" method="_on_play_throw_anim"]
