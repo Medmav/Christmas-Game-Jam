@@ -48,3 +48,20 @@ func _on_child_transition(state, new_state_name):
 	
 	print("Successful transition from " + old_state_name + " to " + new_state.name.to_lower())
 	new_state.enter()
+	
+# In order to force a transition outside of state triggers (Often as the result of signals)
+func force_transition(new_state_name):
+	var new_state = states.get(new_state_name.to_lower())
+	if !new_state:
+		print("Failed transition. New state does not exist")
+		return
+		
+	# On successful transition, exit current state, enter new state, and change current_state
+	if current_state:
+		current_state.exit();
+		
+	var old_state_name : String = current_state.name.to_lower()
+	current_state = new_state
+	
+	print("Successful transition from " + old_state_name + " to " + new_state.name.to_lower())
+	new_state.enter()
