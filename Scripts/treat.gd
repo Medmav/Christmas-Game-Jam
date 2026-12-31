@@ -23,9 +23,6 @@ func _process(delta : float):
 	
 	time += delta * speed_mult
 	
-	if Input.is_action_just_pressed("interact"):
-		launch_treat(global_position, Vector2(1, 0), 50, 45)
-	
 	if is_launch:
 		# y = (v0 * sin(theta))t - 1/2 * g * t^2
 		z_axis = (initial_speed * sin(deg_to_rad(throw_angle_degrees))) * time - 0.5 * GRAVITY * pow(time, 2)
@@ -39,10 +36,13 @@ func _process(delta : float):
 		else:
 			if !is_treat_landed:
 				treat_landed(global_position)
-				is_treat_landed = true
 			
+func _physics_process(delta: float) -> void:
+	bounce_off_walls()
 
 func treat_landed(pos : Vector2):
+	print("treat landed")
+	is_treat_landed = true
 	SignalBus.treat_landed.emit(pos)
 		
 
@@ -65,7 +65,16 @@ func picked_up():
 	for obj in colliding_objects:
 		if obj is Dog_Controller:
 			print("Freeing ball")
-			SignalBus.treat_picked_up.emit()
+			SignalBus.treat_picked_up.emit(global_position)
 			queue_free()
+			
+func bounce_off_walls():
+	var colliding_objects = hitbox.get_overlapping_bodies()
+	for obj in colliding_objects:
+		if obj is TileMapLayer:
+			is_launch = false
+			$Projectile.position.y = move_toward($Projectile.position.y, 0.0, GRAVITY)
+			if !is_treat_landed:
+				treat_landed(global_position)
 	
 	

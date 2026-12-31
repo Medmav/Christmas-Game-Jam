@@ -22,6 +22,8 @@ var is_fetching : bool = false
 @export var move_speed : int
 ## Acceptable location for the treat
 @export var treat_radius : int = 10
+## Queue of treat targets for the dog to pick up
+var treat_queue : Array[Vector2]
 
 var target : Vector2
 
@@ -38,10 +40,12 @@ func eat_triggers() -> String:
 
 ## Contains all idle triggers
 func idle_triggers() -> String:
+	set_treat_target()
 	if !within_player_range() && !is_fetching:
 		run_state.target = find_player_target()
-		print("Player gposition: ", player.global_position, " Target: ", run_state.target)
 		run_state.target_distance = treat_radius
+		return "dog_run"
+	if is_fetching:
 		return "dog_run"
 	return ""
 	
@@ -63,19 +67,30 @@ func get_distance_from_player() -> float:
 	
 func find_player_target() -> Vector2:
 	return player.global_position + player.global_position.direction_to(global_position) * idle_range
+
+## Applies the targets stored in the treat_queue so the dog picks up all the treats
+## Returns true if set new target
+func set_treat_target() -> bool:
+	if !is_fetching && !treat_queue.is_empty():
+		is_fetching = true
+		run_state.target = treat_queue.pop_front()
+		run_state.target_distance = treat_radius
+		state_machine.force_transition("dog_run")
+		return true
+			
+	return false
+
 #endregion
 
 #region Signal Listeners
 func _on_treat_landed(pos : Vector2):
-	is_fetching = true
-	run_state.target_distance = treat_radius
-	run_state.target = pos
-	state_machine.force_transition("dog_run")
+	treat_queue.append(pos)
+	set_treat_target()
 	
-func _on_treat_picked_up():
+func _on_treat_picked_up(pos : Vector2):
 	print("treat picked up")
 	anim.force_play_anim("dog_eat")
+	treat_queue.erase(pos)
 	is_fetching = false
-	print("is_fetching = ", is_fetching)
 	
 #endregion

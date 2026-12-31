@@ -172,13 +172,11 @@ player = NodePath("../..")
 script = ExtResource("5_gtvpu")
 player = NodePath("../..")
 
-[node name="player_throw" type="Node" parent="State Machine" unique_id=1181469796 node_paths=PackedStringArray("player", "anim", "throw_meter_sprite", "throw_path", "treat_follow", "player_sprite")]
+[node name="player_throw" type="Node" parent="State Machine" unique_id=1181469796 node_paths=PackedStringArray("player", "anim", "throw_meter_sprite", "player_sprite")]
 script = ExtResource("6_pr5l3")
 player = NodePath("../..")
 anim = NodePath("../../Throw Nodes/Throw Meter Anim/Throw Meter Animation")
 throw_meter_sprite = NodePath("../../Throw Nodes/Throw Meter Anim/Throw Meter")
-throw_path = NodePath("")
-treat_follow = NodePath("")
 player_sprite = NodePath("../../Player Animator/Player")
 max_throw_distance = 400
 throw_angle = 45

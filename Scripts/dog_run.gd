@@ -27,15 +27,18 @@ func update(delta : float):
 	pass
 	
 func physics_update(delta : float):
-	if !dog.is_fetching && dog.player.global_position != target:
+	if !dog.is_fetching && dog.player.global_position != target && dog.treat_queue.is_empty():
 		nav_ready = false
 		target = dog.find_player_target()
 		set_target(target)
 		
 	if nav_agent.is_navigation_finished():
-		#if dog.is_fetching:
-			#super.check_for_state_change("dog_eat")
-		super.check_for_state_change("dog_idle")
+		if dog.set_treat_target():
+			pass
+		else:
+			#if dog.is_fetching:
+				#super.check_for_state_change("dog_eat")
+			super.check_for_state_change("dog_idle")
 		
 	var curr_dog_pos = dog.global_position
 	var next_path_pos = nav_agent.get_next_path_position()
@@ -53,7 +56,6 @@ func actor_setup():
 func set_target(new_target : Vector2):
 	nav_agent.target_position = new_target
 	
-
-
+	
 func _on_nav_interval_timeout() -> void:
 	nav_ready = true
