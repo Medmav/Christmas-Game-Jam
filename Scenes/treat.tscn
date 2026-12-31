@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://vy7miaq51o64"]
+
+[ext_resource type="Script" uid="uid://dbdl3s8tg4bfu" path="res://Christmas Game Jam/Scripts/treat.gd" id="1_0atmj"]
+[ext_resource type="Texture2D" uid="uid://b3qx0xdfve05d" path="res://Christmas Game Jam/Art/Sprites/Ball.png" id="2_0fg84"]
+[ext_resource type="PackedScene" uid="uid://c4u5a81vpca44" path="res://Christmas Game Jam/Scenes/hitbox_component.tscn" id="2_v3qkx"]
+[ext_resource type="Texture2D" uid="uid://bgbx8wxpvmx28" path="res://Christmas Game Jam/Art/Sprites/Ball_Shadow.png" id="3_0fg84"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0fg84"]
+size = Vector2(6, 3)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1faym"]
+size = Vector2(10, 10)
+
+[node name="Treat" type="CharacterBody2D" unique_id=1739018012 node_paths=PackedStringArray("hitbox")]
+collision_layer = 0
+script = ExtResource("1_0atmj")
+hitbox = NodePath("Hitbox Component")
+speed_mult = 4.0
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1278513624]
+texture_filter = 1
+position = Vector2(0, -4)
+texture = ExtResource("3_0fg84")
+
+[node name="Projectile" type="Sprite2D" parent="." unique_id=1861060936]
+texture_filter = 1
+texture = ExtResource("2_0fg84")
+
+[node name="Physics Collision" type="CollisionShape2D" parent="." unique_id=1621935451]
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_0fg84")
+
+[node name="Hitbox Component" parent="." unique_id=708150800 instance=ExtResource("2_v3qkx")]
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox Component" unique_id=1476043419]
+shape = SubResource("RectangleShape2D_1faym")

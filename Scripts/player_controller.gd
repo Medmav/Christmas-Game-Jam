@@ -5,6 +5,8 @@ class_name Player_Controller
 var is_running : bool = false
 
 #endregion
+@export var state_machine : State_Machine
+
 @export_group("Physics Settings")
 ## Force pushing back on the player when they run and stop pressing the run key
 @export var friction : int
@@ -14,6 +16,14 @@ var is_running : bool = false
 @export var run_max_speed : int
 ## Number that is added to the velocity each tick (times delta of course)
 @export var run_acceleration : int
+
+@export_group("Throw Settings", "throw_")
+## PathFollow node for throwing the treat
+@export var throw_treat_follow : PathFollow2D
+## Number of dots in the path prediction
+@export var throw_num_of_dots : int
+## Radius of prediction dots
+@export var throw_dot_radius : int
 
 # ------------------ FUNCTIONS ------------------------
 
@@ -125,14 +135,18 @@ func move_input(delta : float) -> bool:
 		
 	return is_running
 		
-func throw_input(delta : float):
-	if Input.is_action_pressed("throw"):
-		pass
-	if Input.is_action_just_released("throw"):
-		pass
-		
 func interact_input(delta : float):
 	if Input.is_action_just_pressed("interact"):
 		pass
 		
+		
 #endregion
+
+func _draw():
+	if state_machine.current_state.name == "player_throw":
+		draw_throw_path()
+
+func draw_throw_path():
+	for i in throw_num_of_dots:
+		throw_treat_follow.progress_ratio = i / float(throw_num_of_dots)
+		draw_circle(throw_treat_follow.position, throw_dot_radius, Color.WHITE)

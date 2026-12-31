@@ -18,32 +18,32 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Player:region_rect")
+tracks/0/path = NodePath("Player:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Rect2(0, 0, 32, 32)]
+"update": 1,
+"values": [0]
 }
 
 [sub_resource type="Animation" id="Animation_5etrn"]
 resource_name = "player_idle"
-length = 0.50000834
+length = 1.0000167
 loop_mode = 1
-step = 0.083333336
+step = 0.16666667
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Player:region_rect")
-tracks/0/interp = 0
+tracks/0/path = NodePath("Player:frame")
+tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.4166667),
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333334),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [Rect2(0, 0, 32, 32), Rect2(32, 0, 32, 32), Rect2(64, 0, 32, 32), Rect2(96, 0, 32, 32), Rect2(128, 0, 32, 32), Rect2(160, 0, 32, 32)]
+"values": [0, 1, 2, 3, 4, 5]
 }
 
 [sub_resource type="Animation" id="Animation_5x1xe"]
@@ -54,14 +54,14 @@ step = 0.083333336
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Player:region_rect")
-tracks/0/interp = 0
+tracks/0/path = NodePath("Player:frame")
+tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.4166667, 0.5, 0.5833334),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Rect2(192, 0, 32, 32), Rect2(224, 0, 32, 32), Rect2(256, 0, 32, 32), Rect2(288, 0, 32, 32), Rect2(320, 0, 32, 32), Rect2(352, 0, 32, 32), Rect2(384, 0, 32, 32), Rect2(416, 0, 32, 32)]
+"update": 1,
+"values": [6, 7, 8, 9, 10, 11, 12, 13]
 }
 
 [sub_resource type="Animation" id="Animation_r7v81"]
@@ -72,14 +72,14 @@ step = 0.083333336
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Player:region_rect")
-tracks/0/interp = 0
+tracks/0/path = NodePath("Player:frame")
+tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Rect2(448, 0, 32, 32), Rect2(480, 0, 32, 32), Rect2(512, 0, 32, 32), Rect2(544, 0, 32, 32)]
+"update": 1,
+"values": [14, 15, 16, 17]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_w6crb"]
@@ -91,8 +91,10 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gtvpu"]
+size = Vector2(13, 13)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5x1xe"]
+size = Vector2(13, 20)
 
 [sub_resource type="Animation" id="Animation_w6crb"]
 length = 0.001
@@ -132,17 +134,15 @@ _data = {
 &"throw_meter_charge": SubResource("Animation_1ha5h")
 }
 
-[sub_resource type="Curve2D" id="Curve2D_5etrn"]
-bake_interval = 29.78
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 7, 7, 0, 0, 0, 0, 17, -10, 0, 0, 0, 0, 27, 7)
-}
-point_count = 3
-
-[node name="Player" type="CharacterBody2D" unique_id=195425166]
+[node name="Player" type="CharacterBody2D" unique_id=195425166 node_paths=PackedStringArray("state_machine", "throw_treat_follow")]
+collision_layer = 2
 script = ExtResource("1_cb4w1")
-run_max_speed = 100
+state_machine = NodePath("State Machine")
+run_max_speed = 110
 run_acceleration = 600
+throw_treat_follow = NodePath("")
+throw_num_of_dots = 10
+throw_dot_radius = 2
 
 [node name="Player Animator" type="Node2D" parent="." unique_id=1343258512 node_paths=PackedStringArray("anim", "state_machine", "sprite", "player")]
 script = ExtResource("1_x8y6f")
@@ -157,8 +157,8 @@ libraries/ = SubResource("AnimationLibrary_w6crb")
 [node name="Player" type="Sprite2D" parent="Player Animator" unique_id=1093924303]
 texture_filter = 1
 texture = ExtResource("3_asm88")
-region_enabled = true
-region_rect = Rect2(0, 0, 32, 32)
+hframes = 18
+region_rect = Rect2(448, 0, 32, 32)
 
 [node name="State Machine" type="Node" parent="." unique_id=2043392078 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("2_xyshe")
@@ -172,27 +172,27 @@ player = NodePath("../..")
 script = ExtResource("5_gtvpu")
 player = NodePath("../..")
 
-[node name="player_throw" type="Node" parent="State Machine" unique_id=1181469796 node_paths=PackedStringArray("player", "anim", "throw_meter_sprite", "throw_path", "treat_follow", "player_sprite")]
+[node name="player_throw" type="Node" parent="State Machine" unique_id=1181469796 node_paths=PackedStringArray("player", "anim", "throw_meter_sprite", "player_sprite")]
 script = ExtResource("6_pr5l3")
 player = NodePath("../..")
 anim = NodePath("../../Throw Nodes/Throw Meter Anim/Throw Meter Animation")
 throw_meter_sprite = NodePath("../../Throw Nodes/Throw Meter Anim/Throw Meter")
-throw_path = NodePath("../../Throw Nodes/Treat Path")
-treat_follow = NodePath("../../Throw Nodes/Treat Path/PathFollow2D")
 player_sprite = NodePath("../../Player Animator/Player")
-max_throw_distance = 100
-max_throw_height = -20
+max_throw_distance = 400
+throw_angle = 45
 
 [node name="player_interact" type="Node" parent="State Machine" unique_id=1788794442]
 script = ExtResource("7_asm88")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2066600941]
+[node name="Physics Collision" type="CollisionShape2D" parent="." unique_id=2066600941]
+position = Vector2(-0.5, 9.5)
 shape = SubResource("RectangleShape2D_gtvpu")
 
 [node name="Hitbox Component" parent="." unique_id=708150800 node_paths=PackedStringArray("health") instance=ExtResource("8_w0i7p")]
 health = NodePath("../Health Component")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox Component" unique_id=1741368648]
+[node name="Hitbox" type="CollisionShape2D" parent="Hitbox Component" unique_id=1741368648]
+position = Vector2(-0.5, 6)
 shape = SubResource("RectangleShape2D_5x1xe")
 
 [node name="Health Component" parent="." unique_id=1227499242 instance=ExtResource("9_5etrn")]
@@ -216,13 +216,6 @@ position = Vector2(0, -20)
 texture = ExtResource("12_5etrn")
 hframes = 30
 region_rect = Rect2(0, 0, 32, 32)
-
-[node name="Treat Path" type="Path2D" parent="Throw Nodes" unique_id=416809947]
-curve = SubResource("Curve2D_5etrn")
-
-[node name="PathFollow2D" type="PathFollow2D" parent="Throw Nodes/Treat Path" unique_id=1356087075]
-position = Vector2(7, 7)
-rotation = -1.0390723
 
 [connection signal="pause_throw_anim" from="State Machine/player_throw" to="Player Animator" method="_on_pause_throw_anim"]
 [connection signal="play_throw_anim" from="State Machine/player_throw" to="Player Animator" method="_on_play_throw_anim"]
