@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bhe41bu6kctp4"]
+
+[ext_resource type="Script" uid="uid://c473cp83w2h0f" path="res://Christmas-Game-Jam/Scripts/sign.gd" id="1_53u1m"]
+[ext_resource type="Script" uid="uid://clqml5ivl68dh" path="res://Christmas-Game-Jam/Scripts/sign_state_machine.gd" id="1_fk0oc"]
+[ext_resource type="Script" uid="uid://oeykrbq6tdai" path="res://Christmas-Game-Jam/Scripts/front_word.gd" id="2_wa5p2"]
+[ext_resource type="Script" uid="uid://d0nexafv4iyps" path="res://Christmas-Game-Jam/Scripts/back_word.gd" id="3_53u1m"]
+
+[node name="Sign" type="StaticBody2D" unique_id=812016660]
+script = ExtResource("1_53u1m")
+
+[node name="Sign State Machine" type="Node" parent="." unique_id=1201843820]
+script = ExtResource("1_fk0oc")
+
+[node name="front_word" type="Node2D" parent="Sign State Machine" unique_id=118379834]
+script = ExtResource("2_wa5p2")
+
+[node name="back_word" type="Node2D" parent="Sign State Machine" unique_id=403685779]
+script = ExtResource("3_53u1m")
