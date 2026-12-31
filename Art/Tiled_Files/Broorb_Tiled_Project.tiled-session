@@ -16,11 +16,11 @@
             }
         },
         "Tiled_Maps/Level_One.tmx": {
-            "scale": 8,
+            "scale": 1.5,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 163.125,
-                "y": 71.75
+                "x": 83.33333333333331,
+                "y": 152.66666666666663
             }
         },
         "Tiled_Maps/Rules/Broorb_Rules.tmx": {

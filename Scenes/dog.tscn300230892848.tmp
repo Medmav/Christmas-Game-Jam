@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://c6upi8fy1nfsp"]
+
+[ext_resource type="Texture2D" uid="uid://cho58ke181uda" path="res://Christmas Game Jam/Art/Sprites/Dog_Sprite_Sheet.png" id="1_5tfa5"]
+[ext_resource type="Script" uid="uid://dceco4rhcgxq0" path="res://Christmas Game Jam/Scripts/Dog/dog_controller.gd" id="1_38uy2"]
+[ext_resource type="Script" uid="uid://diui545jtyepp" path="res://Christmas Game Jam/Scripts/state_machine.gd" id="2_5fis1"]
+[ext_resource type="Script" uid="uid://b7l2fw1dgw0i0" path="res://Christmas Game Jam/Scripts/Dog/dog_animator.gd" id="2_ikfg3"]
+[ext_resource type="Script" uid="uid://cec2gdh5r3k6m" path="res://Christmas Game Jam/Scripts/Dog/dog_run.gd" id="3_38uy2"]
+[ext_resource type="Script" uid="uid://da2ulfejmw5tn" path="res://Christmas Game Jam/Scripts/Dog/dog_idle.gd" id="4_ikfg3"]
+[ext_resource type="Script" uid="uid://ifkf0u03b0w6" path="res://Christmas Game Jam/Scripts/Dog/dog_eat.gd" id="5_j8h8q"]
+
+[sub_resource type="Animation" id="Animation_n48oa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Dog:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [13]
+}
+
+[sub_resource type="Animation" id="Animation_xr7fj"]
+resource_name = "dog_eat"
+length = 0.3333417
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Dog:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [14, 15, 16, 17]
+}
+
+[sub_resource type="Animation" id="Animation_rpkp0"]
+resource_name = "dog_idle"
+length = 1.0000167
+loop_mode = 1
+step = 0.16666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Dog:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0006363179, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_5fis1"]
+resource_name = "dog_run"
+length = 0.66667503
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Dog:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.4166667, 0.5, 0.5833334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [6, 7, 8, 9, 10, 11, 12, 13]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_38uy2"]
+_data = {
+&"RESET": SubResource("Animation_n48oa"),
+&"dog_eat": SubResource("Animation_xr7fj"),
+&"dog_idle": SubResource("Animation_rpkp0"),
+&"dog_run": SubResource("Animation_5fis1")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ikfg3"]
+radius = 5.0
+
+[node name="Dog" type="CharacterBody2D" unique_id=762276420]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_38uy2")
+
+[node name="Dog Animator" type="Node2D" parent="." unique_id=195987689 node_paths=PackedStringArray("anim", "state_machine", "sprite", "dog")]
+script = ExtResource("2_ikfg3")
+anim = NodePath("Dog Anim")
+state_machine = NodePath("../State Machine")
+sprite = NodePath("Dog")
+dog = NodePath("..")
+
+[node name="Dog Anim" type="AnimationPlayer" parent="Dog Animator" unique_id=1412523761]
+libraries/ = SubResource("AnimationLibrary_38uy2")
+
+[node name="Dog" type="Sprite2D" parent="Dog Animator" unique_id=1466611959]
+texture_filter = 1
+position = Vector2(0, -16)
+texture = ExtResource("1_5tfa5")
+hframes = 18
+frame = 13
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Physics Collision" type="CollisionShape2D" parent="." unique_id=119509693]
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_ikfg3")
+
+[node name="State Machine" type="Node" parent="." unique_id=855450981 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_5fis1")
+initial_state = NodePath("dog_idle")
+
+[node name="dog_eat" type="Node" parent="State Machine" unique_id=566583415]
+script = ExtResource("5_j8h8q")
+
+[node name="dog_idle" type="Node" parent="State Machine" unique_id=1164024087]
+script = ExtResource("4_ikfg3")
+
+[node name="dog_run" type="Node" parent="State Machine" unique_id=946189520]
+script = ExtResource("3_38uy2")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1366122235]
+
+[node name="Nav Interval" type="Timer" parent="." unique_id=1397481139]
+wait_time = 0.1
+autostart = true
+ignore_time_scale = true
