@@ -6,6 +6,8 @@ class_name State_Machine
 var current_state : State
 var states : Dictionary = {}
 
+var is_state_locked : bool = false
+
 func _ready():
 	# add all the states to the dictionary
 	for child in get_children():
@@ -27,7 +29,7 @@ func _physics_process(delta : float):
 	if current_state:
 		current_state.physics_update(delta)
 		
-# Transition function called on child transition
+## Transition function called on child transition
 func _on_child_transition(state, new_state_name):
 	# check if we are transitioning from the current state
 	if state != current_state:
@@ -49,8 +51,8 @@ func _on_child_transition(state, new_state_name):
 	print("Successful transition from " + old_state_name + " to " + new_state.name.to_lower())
 	new_state.enter()
 	
-# In order to force a transition outside of state triggers (Often as the result of signals)
-func force_transition(new_state_name):
+## In order to force a transition outside of state triggers (Often as the result of signals)
+func force_transition(new_state_name : String):
 	var new_state = states.get(new_state_name.to_lower())
 	if !new_state:
 		print("Failed transition. New state does not exist")
@@ -65,3 +67,12 @@ func force_transition(new_state_name):
 	
 	print("Successful transition from " + old_state_name + " to " + new_state.name.to_lower())
 	new_state.enter()
+	
+## Forces a change to the desired state and then prevents any state changes until unlocked
+func lock_state(lock_state_name : String):
+	force_transition(lock_state_name)
+	is_state_locked = true
+	
+## Allows for state changes to occur again
+func unlock_state():
+	is_state_locked = false

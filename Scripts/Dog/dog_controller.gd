@@ -15,11 +15,11 @@ var is_fetching : bool = false
 @export var idle_state : Dog_Idle
 
 ## The minimum distance centered around the player the dog will begin moving towards the player
-@export var call_range : int
+@export var call_range : int = 80
 ## The radius at which the dog will switch to idle when getting close to the player
-@export var idle_range : int
+@export var idle_range : int = 20
 ## How fast the dog moves
-@export var move_speed : int
+@export var move_speed : int = 100
 ## Acceptable location for the treat
 @export var treat_radius : int = 10
 ## Queue of treat targets for the dog to pick up

@@ -1,0 +1,347 @@
+[gd_scene format=3 uid="uid://c6upi8fy1nfsp"]
+
+[ext_resource type="Texture2D" uid="uid://cho58ke181uda" path="res://Christmas Game Jam/Art/Sprites/Dog_Sprite_Sheet.png" id="1_5tfa5"]
+[ext_resource type="Script" uid="uid://diui545jtyepp" path="res://Christmas Game Jam/Scripts/state_machine.gd" id="2_5fis1"]
+[ext_resource type="Script" uid="uid://b7l2fw1dgw0i0" path="res://Christmas Game Jam/Scripts/Dog/dog_animator.gd" id="2_ikfg3"]
+
+[sub_resource type="GDScript" id="GDScript_xr7fj"]
+script/source = "extends CharacterBody2D
+
+#region Booleans
+var is_fetching : bool = false
+#endregion
+
+@export var player : Player_Controller
+@export var anim : Dog_Animator
+@export var state_machine : State_Machine
+
+@export_group(\"States\", \"dog_\")
+@export var run_state : Dog_Run
+@export var eat_state : Dog_Eat
+@export var idle_state : Dog_Idle
+
+## The minimum distance centered around the player the dog will begin moving towards the player
+@export var call_range : int
+## The radius at which the dog will switch to idle when getting close to the player
+@export var idle_range : int
+## How fast the dog moves
+@export var move_speed : int
+## Acceptable location for the treat
+@export var treat_radius : int = 10
+## Queue of treat targets for the dog to pick up
+var treat_queue : Array[Vector2]
+
+var target : Vector2
+
+var distance_from_player : float
+
+func _ready() -> void:
+	SignalBus.treat_landed.connect(_on_treat_landed)
+	SignalBus.treat_picked_up.connect(_on_treat_picked_up)
+
+#region State Triggers
+## Contains all eat triggers
+func eat_triggers() -> String:
+	return \"\"
+
+## Contains all idle triggers
+func idle_triggers() -> String:
+	set_treat_target()
+	if !within_player_range() && !is_fetching:
+		run_state.target = find_player_target()
+		run_state.target_distance = treat_radius
+		return \"dog_run\"
+	if is_fetching:
+		return \"dog_run\"
+	return \"\"
+	
+## Contains all run triggers
+func run_triggers() -> String:
+	return \"\"
+	
+#endregion
+
+#region Helper Functions
+func within_player_range() -> bool:
+	if get_distance_from_player() <= call_range:
+		return true
+	return false
+	
+func get_distance_from_player() -> float:
+	distance_from_player = abs((player.global_position - global_position).length())
+	return distance_from_player
+	
+func find_player_target() -> Vector2:
+	return player.global_position + player.global_position.direction_to(global_position) * idle_range
+
+## Applies the targets stored in the treat_queue so the dog picks up all the treats
+## Returns true if set new target
+func set_treat_target() -> bool:
+	if !is_fetching && !treat_queue.is_empty():
+		is_fetching = true
+		run_state.target = treat_queue.pop_front()
+		run_state.target_distance = treat_radius
+		state_machine.force_transition(\"dog_run\")
+		return true
+			
+	return false
+
+#endregion
+
+#region Signal Listeners
+func _on_treat_landed(pos : Vector2):
+	treat_queue.append(pos)
+	set_treat_target()
+	
+func _on_treat_picked_up(pos : Vector2):
+	print(\"treat picked up\")
+	anim.force_play_anim(\"dog_eat\")
+	treat_queue.erase(pos)
+	is_fetching = false
+	
+#endregion
+"
+
+[sub_resource type="Animation" id="Animation_n48oa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Dog:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [13]
+}
+
+[sub_resource type="Animation" id="Animation_xr7fj"]
+resource_name = "dog_eat"
+length = 0.3333417
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Dog:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [14, 15, 16, 17]
+}
+
+[sub_resource type="Animation" id="Animation_rpkp0"]
+resource_name = "dog_idle"
+length = 1.0000167
+loop_mode = 1
+step = 0.16666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Dog:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0006363179, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_5fis1"]
+resource_name = "dog_run"
+length = 0.66667503
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Dog:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.4166667, 0.5, 0.5833334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [6, 7, 8, 9, 10, 11, 12, 13]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_38uy2"]
+_data = {
+&"RESET": SubResource("Animation_n48oa"),
+&"dog_eat": SubResource("Animation_xr7fj"),
+&"dog_idle": SubResource("Animation_rpkp0"),
+&"dog_run": SubResource("Animation_5fis1")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ikfg3"]
+radius = 5.0
+
+[sub_resource type="GDScript" id="GDScript_rpkp0"]
+script/source = "extends State
+class_name Dog_Run
+
+@export var dog : Dog_Controller
+@export var nav_agent : NavigationAgent2D
+
+## Target of the dog
+var target : Vector2
+## Radius of the target area centered around the target
+var target_distance : int = 10
+## Radius of each path point in which a path point is considered to have been reached
+var path_distance : int = 20
+## If the navigation is ready for another target
+var nav_ready : bool = false
+
+func enter():
+	nav_agent.path_desired_distance = path_distance
+	nav_agent.target_desired_distance = target_distance
+	
+	# Defer call until idle and navigation is set up
+	actor_setup.call_deferred()
+	
+func exit():
+	pass
+	
+func update(delta : float):
+	pass
+	
+func physics_update(delta : float):
+	if !dog.is_fetching && dog.player.global_position != target && dog.treat_queue.is_empty():
+		nav_ready = false
+		target = dog.find_player_target()
+		set_target(target)
+		
+	if nav_agent.is_navigation_finished():
+		if dog.set_treat_target():
+			pass
+		else:
+			#if dog.is_fetching:
+				#super.check_for_state_change(\"dog_eat\")
+			super.check_for_state_change(\"dog_idle\")
+		
+	var curr_dog_pos = dog.global_position
+	var next_path_pos = nav_agent.get_next_path_position()
+	
+	dog.velocity = curr_dog_pos.direction_to(next_path_pos) * dog.move_speed
+	dog.move_and_slide()
+	
+func actor_setup():
+	# Wait for the first physics frame so the NavigationServer can sync.
+	await get_tree().physics_frame
+	
+	set_target(target)
+	print(\"Dog nav set up\")
+	
+func set_target(new_target : Vector2):
+	nav_agent.target_position = new_target
+	
+	
+func _on_nav_interval_timeout() -> void:
+	nav_ready = true
+"
+
+[sub_resource type="GDScript" id="GDScript_5fis1"]
+script/source = "extends State
+class_name Dog_Eat
+
+@export var dog : Dog_Controller
+
+func enter():
+	pass
+	
+func exit():
+	pass
+	
+func update(delta : float):
+	pass
+	
+func physics_update(delta : float):
+	pass
+"
+
+[sub_resource type="GDScript" id="GDScript_38uy2"]
+script/source = "extends State
+class_name Dog_Idle
+
+@export var dog : Dog_Controller
+
+func enter():
+	pass
+	
+func exit():
+	pass
+	
+func update(delta : float):
+	super.check_for_state_change(dog.idle_triggers())
+	
+func physics_update(delta : float):
+	pass
+	
+"
+
+[node name="Dog" type="CharacterBody2D" unique_id=762276420 node_paths=PackedStringArray("anim", "state_machine", "run_state", "eat_state", "idle_state")]
+collision_layer = 4
+collision_mask = 3
+script = SubResource("GDScript_xr7fj")
+anim = NodePath("Dog Animator")
+state_machine = NodePath("State Machine")
+run_state = NodePath("State Machine/dog_run")
+eat_state = NodePath("State Machine/dog_eat")
+idle_state = NodePath("State Machine/dog_idle")
+call_range = 80
+idle_range = 50
+move_speed = 100
+
+[node name="Dog Animator" type="Node2D" parent="." unique_id=195987689 node_paths=PackedStringArray("anim", "state_machine", "sprite", "dog")]
+script = ExtResource("2_ikfg3")
+anim = NodePath("Dog Anim")
+state_machine = NodePath("../State Machine")
+sprite = NodePath("Dog")
+dog = NodePath("..")
+
+[node name="Dog Anim" type="AnimationPlayer" parent="Dog Animator" unique_id=1412523761]
+libraries/ = SubResource("AnimationLibrary_38uy2")
+
+[node name="Dog" type="Sprite2D" parent="Dog Animator" unique_id=1466611959]
+texture_filter = 1
+position = Vector2(0, -16)
+texture = ExtResource("1_5tfa5")
+hframes = 18
+frame = 13
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Physics Collision" type="CollisionShape2D" parent="." unique_id=119509693]
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_ikfg3")
+
+[node name="State Machine" type="Node" parent="." unique_id=855450981 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_5fis1")
+initial_state = NodePath("dog_idle")
+
+[node name="dog_run" type="Node" parent="State Machine" unique_id=570888800 node_paths=PackedStringArray("dog", "nav_agent")]
+script = SubResource("GDScript_rpkp0")
+dog = NodePath("../..")
+nav_agent = NodePath("../../NavigationAgent2D")
+
+[node name="dog_eat" type="Node" parent="State Machine" unique_id=566583415 node_paths=PackedStringArray("dog")]
+script = SubResource("GDScript_5fis1")
+dog = NodePath("../..")
+
+[node name="dog_idle" type="Node" parent="State Machine" unique_id=1164024087 node_paths=PackedStringArray("dog")]
+script = SubResource("GDScript_38uy2")
+dog = NodePath("../..")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1366122235]
+
+[node name="Nav Interval" type="Timer" parent="." unique_id=1397481139]
+wait_time = 0.1
+autostart = true
+ignore_time_scale = true
+
+[connection signal="timeout" from="Nav Interval" to="State Machine/dog_run" method="_on_nav_interval_timeout"]
