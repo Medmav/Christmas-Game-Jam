@@ -73,7 +73,7 @@ func bounce_off_walls():
 	for obj in colliding_objects:
 		if obj is TileMapLayer:
 			is_launch = false
-			$Projectile.position.y = move_toward($Projectile.position.y, 0.0, GRAVITY)
+			$Projectile.position.y = move_toward($Projectile.position.y, 0.0, GRAVITY / 3)
 			if !is_treat_landed:
 				treat_landed(global_position)
 	

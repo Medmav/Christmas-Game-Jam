@@ -10,15 +10,14 @@ y_sort_enabled = true
 
 [node name="Level_One" parent="." unique_id=854067793 groups=["navigation"] instance=ExtResource("1_bu2sv")]
 
-[node name="Dog" parent="." unique_id=762276420 node_paths=PackedStringArray("player") instance=ExtResource("2_208q6")]
-position = Vector2(14, 169)
-player = NodePath("../Player")
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1130109561]
+navigation_polygon = ExtResource("4_208q6")
 
 [node name="Player" parent="." unique_id=195425166 instance=ExtResource("3_fr5mi")]
-y_sort_enabled = true
-position = Vector2(16, 159)
+position = Vector2(15, 175)
 camera_right_limit = 640
 camera_bottom_limit = 320
 
-[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1130109561]
-navigation_polygon = ExtResource("4_208q6")
+[node name="Dog" parent="." unique_id=762276420 node_paths=PackedStringArray("player") instance=ExtResource("2_208q6")]
+position = Vector2(15, 175)
+player = NodePath("../Player")

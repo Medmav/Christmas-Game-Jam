@@ -3,12 +3,12 @@
 importer="YATI"
 type="PackedScene"
 uid="uid://kcx2oelwq3i3"
-path="res://.godot/imported/Broorb_Rules.tmx-630d9f3a70975c6bf3aaacb9c33eeacc.tscn"
+path="res://.godot/imported/Broorb_Rules.tmx-583e4d57ac84bf9e2525c4ac0d2a1b34.tscn"
 
 [deps]
 
-source_file="res://Christmas-Game-Jam/Art/Tiled_Files/Tiled_Maps/Rules/Broorb_Rules.tmx"
-dest_files=["res://.godot/imported/Broorb_Rules.tmx-630d9f3a70975c6bf3aaacb9c33eeacc.tscn"]
+source_file="res://Christmas Game Jam/Art/Tiled_Files/Tiled_Maps/Rules/Broorb_Rules.tmx"
+dest_files=["res://.godot/imported/Broorb_Rules.tmx-583e4d57ac84bf9e2525c4ac0d2a1b34.tscn"]
 
 [params]
 

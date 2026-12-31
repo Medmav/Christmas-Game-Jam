@@ -5,12 +5,13 @@ class_name Player_Camera
 
 @export var state_machine : State_Machine
 
-@export var throw_offset : int
+@export var throw_offset : int = 30
 
 func _physics_process(delta: float) -> void:
 	global_position = player.global_position
-	if state_machine.current_state.name == "player_throw":
-		offset_for_throw()
+	if state_machine.current_state:
+		if state_machine.current_state.name == "player_throw":
+			offset_for_throw()
 	
 func offset_for_throw():
 	var offset_vector : Vector2 = player.global_position.direction_to(get_global_mouse_position()) * throw_offset

@@ -8,14 +8,14 @@ const TREAT : PackedScene = preload("res://Christmas Game Jam/Scenes/treat.tscn"
 @export var throw_meter_sprite : Sprite2D
 @export var player_sprite : Sprite2D
 
-@export var max_throw_distance : int
+@export var max_throw_distance : int = 200
 ## Throwing angle in degrees
-@export var throw_angle : int
+@export var throw_angle : int = 45
 var throw_distance : float
 var throw_direction : Vector2
 var anim_percent_progress : float
 var throw_curve : Curve2D
-var starting_hand_pos : Vector2 = Vector2(7, 7)
+var starting_hand_pos : Vector2 = Vector2(8, -10)
 var starting_pos : Vector2
 
 signal pause_throw_anim()

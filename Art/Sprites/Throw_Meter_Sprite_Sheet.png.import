@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dtv0c8irmaaqw"
-path="res://.godot/imported/Throw_Meter_Sprite_Sheet.png-9216dc380dde0f7155a5dc62d29138cd.ctex"
+path="res://.godot/imported/Throw_Meter_Sprite_Sheet.png-7b1961a5fb272b555d5837533c5f537f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Christmas-Game-Jam/Art/Sprites/Throw_Meter_Sprite_Sheet.png"
-dest_files=["res://.godot/imported/Throw_Meter_Sprite_Sheet.png-9216dc380dde0f7155a5dc62d29138cd.ctex"]
+source_file="res://Christmas Game Jam/Art/Sprites/Throw_Meter_Sprite_Sheet.png"
+dest_files=["res://.godot/imported/Throw_Meter_Sprite_Sheet.png-7b1961a5fb272b555d5837533c5f537f.ctex"]
 
 [params]
 

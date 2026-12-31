@@ -10,13 +10,11 @@ var is_running : bool = false
 
 @export_group("Physics Settings")
 ## Force pushing back on the player when they run and stop pressing the run key
-@export var friction : int
+@export var friction : int = 100
 
 @export_group("Run Settings", "run_")
 ## Max Speed at which the player runs
-@export var run_max_speed : int
-## Number that is added to the velocity each tick (times delta of course)
-@export var run_acceleration : int
+@export var run_max_speed : int = 110
 
 @export_group("Camera Settings", "camera_")
 ## Left camera limit
