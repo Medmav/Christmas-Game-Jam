@@ -1,50 +1,63 @@
-extends Node
+extends Node2D
 class_name Sign_State_Machine
 
-@export var initial_state : State
+# Scenes
+var TEXT_BOX : PackedScene = preload("res://Christmas Game Jam/Scenes/text_box.tscn")
 
-var current_state : State
-var states : Dictionary = {}
+@export var anim : AnimationPlayer
+@export var switch_sign : Sign_Controller
+@export var text_box : Text_Box
+
+var current_word : Word
+var states : Array[Word]
 
 func _ready():
 	# add all the states to the dictionary
 	for child in get_children():
-		if child is State:
-			# make the states names lowercase to prevent problems
-			states[child.name.to_lower()] = child
-			child.transition.connect(_on_child_transition)
+		if child is Word:
+			states.append(child)
 			
-	if initial_state:
-		current_state = initial_state
-		current_state.enter()
+	if switch_sign.initial_index:
+		current_word = states.get(switch_sign.initial_index)
+		current_word.enter()
+		text_box.display_text(current_word.name)
+		
 		
 # -------------------- RUN CURRENT STATE CODE ----------------------------------
 func _process(delta : float):
-	if current_state:
-		current_state.update(delta)
+	if current_word:
+		current_word.update(delta)
 		
 func _physics_process(delta : float):
-	if current_state:
-		current_state.physics_update(delta)
+	if current_word:
+		current_word.physics_update(delta)
 		
-# Transition function called on child transition
-func _on_child_transition(state, new_state_name):
-	# check if we are transitioning from the current state
-	if state != current_state:
-		print("Failed transition. State != current state")
-		return
-		
-	var new_state = states.get(new_state_name.to_lower())
-	if !new_state:
-		print("Failed transition. New state does not exist")
-		return
-		
-	# On successful transition, exit current state, enter new state, and change current_state
-	if current_state:
-		current_state.exit();
-		
-	var old_state_name : String = current_state.name.to_lower()
-	current_state = new_state
+## Function to switch between the two words on the switch_sign
+func switch_word():
+	print("switching")
+	print(current_word)
+	print(states)
+	# Play exit function of current word
+	current_word.exit()
 	
-	print("Successful transition from " + old_state_name + " to " + new_state.name.to_lower())
-	new_state.enter()
+	# Get the index of the current word
+	var curr_index = states.find(current_word)
+	print(current_word)
+	print(curr_index)
+	
+	# index to the other word
+	curr_index += 1
+	if curr_index >= states.size():
+		curr_index = 0
+	print(curr_index)
+	current_word = states.get(curr_index)
+	print(current_word)
+	anim.play("switch_sign_flip")
+	await get_tree().create_timer(anim.current_animation_length).timeout
+	
+	# Play the enter function of the new word
+	current_word.enter()
+	text_box.display_text(current_word.name)
+	anim.play("switch_sign")
+	print(current_word)
+		

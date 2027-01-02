@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dwtokmgi4sj3s"]
+
+[ext_resource type="Script" uid="uid://bt8ffdusluqwr" path="res://Christmas Game Jam/Scripts/frog.gd" id="1_ndvpw"]
+[ext_resource type="Texture2D" uid="uid://dov4p6j727ijf" path="res://Christmas Game Jam/Art/Sprites/Frog.png" id="2_xtuq6"]
+
+[sub_resource type="Animation" id="Animation_sgndu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_lsxly"]
+resource_name = "Talk"
+length = 0.33335
+loop_mode = 1
+step = 0.16666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_maq1a"]
+_data = {
+&"RESET": SubResource("Animation_sgndu"),
+&"Talk": SubResource("Animation_lsxly")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0aihv"]
+size = Vector2(30, 22)
+
+[node name="Frog" type="CharacterBody2D" unique_id=1299979769 groups=["navigation"]]
+script = ExtResource("1_ndvpw")
+
+[node name="Frog Animator" type="Node2D" parent="." unique_id=992919884]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Frog Animator" unique_id=656462206]
+libraries/ = SubResource("AnimationLibrary_maq1a")
+
+[node name="Sprite2D" type="Sprite2D" parent="Frog Animator" unique_id=1913340341]
+texture_filter = 1
+texture = ExtResource("2_xtuq6")
+hframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1945377671]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_0aihv")

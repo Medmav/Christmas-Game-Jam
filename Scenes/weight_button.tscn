@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://eddep4v6lptj"]
+
+[ext_resource type="Script" uid="uid://b26l3bce862oc" path="res://Christmas Game Jam/Scripts/weight_button.gd" id="1_bgonl"]
+[ext_resource type="Texture2D" uid="uid://b8y4ur4jhghk3" path="res://Christmas Game Jam/Art/Sprites/Button.png" id="2_7sqcv"]
+
+[sub_resource type="Animation" id="Animation_jio3s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_0y1ed"]
+resource_name = "pressed"
+length = 0.083341666
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_to7nm"]
+resource_name = "unpressed"
+length = 0.083341666
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4pkuj"]
+_data = {
+&"RESET": SubResource("Animation_jio3s"),
+&"pressed": SubResource("Animation_0y1ed"),
+&"unpressed": SubResource("Animation_to7nm")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w036u"]
+size = Vector2(14, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jio3s"]
+size = Vector2(14, 14)
+
+[node name="Weight Button" type="StaticBody2D" unique_id=944899945]
+collision_layer = 16
+script = ExtResource("1_bgonl")
+
+[node name="Button Animator" type="Node2D" parent="." unique_id=2046307952]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Button Animator" unique_id=2131354963]
+libraries/ = SubResource("AnimationLibrary_4pkuj")
+
+[node name="Sprite2D" type="Sprite2D" parent="Button Animator" unique_id=2122500287]
+texture_filter = 1
+texture = ExtResource("2_7sqcv")
+hframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=313022985]
+shape = SubResource("RectangleShape2D_w036u")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1168028455]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=286130823]
+shape = SubResource("RectangleShape2D_jio3s")

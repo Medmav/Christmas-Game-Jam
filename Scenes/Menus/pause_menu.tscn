@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://c5uq5ky3et4yv"]
+
+[ext_resource type="Script" uid="uid://iikfnw0fvenp" path="res://Christmas Game Jam/Scripts/Menus/pause_menu.gd" id="1_78cyl"]
+[ext_resource type="Shader" uid="uid://c8wj0d8sy7ovg" path="res://Christmas Game Jam/Scenes/Menus/pause_menu.gdshader" id="2_lrp07"]
+[ext_resource type="PackedScene" uid="uid://tdeo101yfw66" path="res://Christmas Game Jam/Scenes/Menus/Buttons/resume.tscn" id="3_xkxrx"]
+[ext_resource type="PackedScene" uid="uid://cplwxta75ii3n" path="res://Christmas Game Jam/Scenes/Menus/Buttons/exit.tscn" id="4_cqjx1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xkxrx"]
+shader = ExtResource("2_lrp07")
+shader_parameter/lod = 0.0
+
+[sub_resource type="Animation" id="Animation_cqjx1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/lod")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_cwjyh"]
+resource_name = "blur"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/lod")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.800000038]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bulan"]
+_data = {
+&"RESET": SubResource("Animation_cqjx1"),
+&"blur": SubResource("Animation_cwjyh")
+}
+
+[node name="Pause Menu" type="Control" unique_id=717138038 node_paths=PackedStringArray("anim")]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_78cyl")
+anim = NodePath("AnimationPlayer")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=191613036]
+material = SubResource("ShaderMaterial_xkxrx")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=130841624]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=2098170814]
+layout_mode = 2
+alignment = 1
+
+[node name="Resume" parent="PanelContainer/VBoxContainer" unique_id=770691601 instance=ExtResource("3_xkxrx")]
+custom_minimum_size = Vector2(198, 114)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Exit" parent="PanelContainer/VBoxContainer" unique_id=1581573335 instance=ExtResource("4_cqjx1")]
+custom_minimum_size = Vector2(198, 114)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1280880730]
+libraries/ = SubResource("AnimationLibrary_bulan")
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Exit" to="." method="_on_exit_pressed"]

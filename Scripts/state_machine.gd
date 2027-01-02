@@ -48,7 +48,7 @@ func _on_child_transition(state, new_state_name):
 	var old_state_name : String = current_state.name.to_lower()
 	current_state = new_state
 	
-	print("Successful transition from " + old_state_name + " to " + new_state.name.to_lower())
+	#print("Successful transition from " + old_state_name + " to " + new_state.name.to_lower())
 	new_state.enter()
 	
 ## In order to force a transition outside of state triggers (Often as the result of signals)
@@ -65,7 +65,7 @@ func force_transition(new_state_name : String):
 	var old_state_name : String = current_state.name.to_lower()
 	current_state = new_state
 	
-	print("Successful transition from " + old_state_name + " to " + new_state.name.to_lower())
+	#print("Successful transition from " + old_state_name + " to " + new_state.name.to_lower())
 	new_state.enter()
 	
 ## Forces a change to the desired state and then prevents any state changes until unlocked

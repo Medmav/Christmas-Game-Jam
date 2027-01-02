@@ -3,6 +3,7 @@ class_name Dog_Run
 
 @export var dog : Dog_Controller
 @export var nav_agent : NavigationAgent2D
+@export var interact_area : Area2D
 
 ## Target of the dog
 var target : Vector2
@@ -27,6 +28,7 @@ func update(delta : float):
 	pass
 	
 func physics_update(delta : float):
+	
 	if !dog.is_fetching && dog.player.global_position != target && dog.treat_queue.is_empty():
 		nav_ready = false
 		target = dog.find_player_target()
@@ -36,8 +38,6 @@ func physics_update(delta : float):
 		if dog.set_treat_target():
 			pass
 		else:
-			#if dog.is_fetching:
-				#super.check_for_state_change("dog_eat")
 			super.check_for_state_change("dog_idle")
 		
 	var curr_dog_pos = dog.global_position
@@ -59,3 +59,9 @@ func set_target(new_target : Vector2):
 	
 func _on_nav_interval_timeout() -> void:
 	nav_ready = true
+	
+func interact_with_world():
+	var colliding_objects = interact_area.get_overlapping_bodies()
+	for obj in colliding_objects:
+		if obj.is_in_group("interactables"):
+			obj.interact()

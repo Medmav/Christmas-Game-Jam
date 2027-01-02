@@ -73,7 +73,8 @@ func find_player_target() -> Vector2:
 func set_treat_target() -> bool:
 	if !is_fetching && !treat_queue.is_empty():
 		is_fetching = true
-		run_state.target = treat_queue.pop_front()
+		target = treat_queue.pop_front()
+		run_state.target = target
 		run_state.target_distance = treat_radius
 		state_machine.force_transition("dog_run")
 		return true
@@ -89,6 +90,8 @@ func _on_treat_landed(pos : Vector2):
 	
 func _on_treat_picked_up(pos : Vector2):
 	print("treat picked up")
+	if pos == target:
+		run_state.interact_with_world()
 	anim.force_play_anim("dog_eat")
 	treat_queue.erase(pos)
 	is_fetching = false

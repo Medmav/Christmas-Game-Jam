@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://d2gcy74xn5oql"]
+
+[ext_resource type="Script" uid="uid://7uggg2tb34ij" path="res://Christmas Game Jam/Scripts/Menus/levels_menu.gd" id="1_rclyg"]
+[ext_resource type="PackedScene" uid="uid://ck2xagw24mx6g" path="res://Christmas Game Jam/Scenes/Menus/fade_transition.tscn" id="2_j0utf"]
+
+[node name="Levels Menu" type="Node2D" unique_id=400413047]
+script = ExtResource("1_rclyg")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=468441572]
+
+[node name="Fade Transition" parent="." unique_id=1964246760 instance=ExtResource("2_j0utf")]
+
+[node name="Level Controller" type="Control" parent="." unique_id=1975694862]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

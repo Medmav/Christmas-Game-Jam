@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://ce7ygb0lkc301"]
+
+[ext_resource type="Script" uid="uid://1mjhxi527nvy" path="res://Christmas Game Jam/Scripts/text_box.gd" id="1_r6urs"]
+[ext_resource type="Texture2D" uid="uid://7arfdnj1367v" path="res://Christmas Game Jam/Art/Sprites/Textbox.png" id="2_kyl3o"]
+[ext_resource type="FontFile" uid="uid://dyjktuy2pe56l" path="res://Christmas Game Jam/Art/Fonts/HennyPenny-Regular.ttf" id="3_oujb0"]
+
+[node name="Text Box" type="MarginContainer" unique_id=310468440 node_paths=PackedStringArray("label", "timer")]
+offset_right = 32.0
+offset_bottom = 32.0
+script = ExtResource("1_r6urs")
+label = NodePath("MarginContainer/Label")
+timer = NodePath("Letter Display Timer")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1812432814]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("2_kyl3o")
+region_rect = Rect2(0, 0, 48, 48)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=418907064]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="Label" type="Label" parent="MarginContainer" unique_id=1658920936]
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_oujb0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Letter Display Timer" type="Timer" parent="." unique_id=21957194]
+one_shot = true
+
+[connection signal="timeout" from="Letter Display Timer" to="." method="_on_letter_display_timer_timeout"]

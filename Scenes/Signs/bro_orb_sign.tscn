@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://b2oveh3bn2x45"]
+
+[ext_resource type="Script" uid="uid://c473cp83w2h0f" path="res://Christmas Game Jam/Scripts/sign.gd" id="1_oehbo"]
+[ext_resource type="Script" uid="uid://cgi25000j0wyr" path="res://Christmas Game Jam/Scripts/sign_animator.gd" id="2_3bdh0"]
+[ext_resource type="Texture2D" uid="uid://c12e66ae43qcv" path="res://Christmas Game Jam/Art/Sprites/Sign.png" id="3_xb56e"]
+[ext_resource type="Script" uid="uid://clqml5ivl68dh" path="res://Christmas Game Jam/Scripts/sign_state_machine.gd" id="4_4dchf"]
+[ext_resource type="Script" uid="uid://cvdyeswjyockw" path="res://Christmas Game Jam/Scripts/Words/bro-orb/bro.gd" id="5_kkpes"]
+[ext_resource type="PackedScene" uid="uid://ce7ygb0lkc301" path="res://Christmas Game Jam/Scenes/text_box.tscn" id="5_uh2oq"]
+[ext_resource type="Script" uid="uid://bej31w6ls0l7i" path="res://Christmas Game Jam/Scripts/Words/bro-orb/orb.gd" id="6_awo5v"]
+[ext_resource type="Texture2D" uid="uid://b3uuiprv7lg1q" path="res://Christmas Game Jam/Art/Textures/light_texture.tres" id="6_suxqg"]
+
+[sub_resource type="Animation" id="Animation_w1qt5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sign:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_dqfgo"]
+resource_name = "sign"
+length = 0.083341666
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sign:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_qr4cc"]
+resource_name = "sign_flip"
+length = 0.50000834
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sign:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.4166667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a2hg4"]
+_data = {
+&"RESET": SubResource("Animation_w1qt5"),
+&"sign": SubResource("Animation_dqfgo"),
+&"sign_flip": SubResource("Animation_qr4cc")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vv2d6"]
+size = Vector2(27, 11)
+
+[node name="Bro Orb Sign" type="StaticBody2D" unique_id=812016660 node_paths=PackedStringArray("state_machine") groups=["interactables"]]
+collision_layer = 8
+script = ExtResource("1_oehbo")
+state_machine = NodePath("Sign State Machine")
+
+[node name="Sign Animator" type="Node2D" parent="." unique_id=1661251115]
+script = ExtResource("2_3bdh0")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sign Animator" unique_id=1848701135]
+libraries/ = SubResource("AnimationLibrary_a2hg4")
+
+[node name="Sign" type="Sprite2D" parent="Sign Animator" unique_id=1796013760]
+texture_filter = 1
+position = Vector2(2, -16)
+texture = ExtResource("3_xb56e")
+hframes = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1457495769]
+position = Vector2(1.5, -5.5)
+shape = SubResource("RectangleShape2D_vv2d6")
+
+[node name="Sign State Machine" type="Node2D" parent="." unique_id=696838463 node_paths=PackedStringArray("anim", "text_box")]
+script = ExtResource("4_4dchf")
+anim = NodePath("../Sign Animator/AnimationPlayer")
+text_box = NodePath("../Text Box")
+
+[node name="bro" type="Node2D" parent="Sign State Machine" unique_id=738031996]
+script = ExtResource("5_kkpes")
+
+[node name="orb" type="Node2D" parent="Sign State Machine" unique_id=294975037]
+script = ExtResource("6_awo5v")
+
+[node name="Text Box" parent="." unique_id=310468440 instance=ExtResource("5_uh2oq")]
+offset_left = -14.0
+offset_top = -67.0
+offset_right = 18.0
+offset_bottom = -29.0
+y_offset = 32
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1312784759]
+visible = false
+position = Vector2(0, -32)
+texture = ExtResource("6_suxqg")
