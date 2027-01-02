@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dc3v6ufod2d7y"]
+
+[ext_resource type="Texture2D" uid="uid://da7uaigatrnvy" path="res://Christmas Game Jam/Art/Sprites/UI_Buttons/Levels/levels_normal.png" id="1_jv47j"]
+[ext_resource type="Texture2D" uid="uid://dmvdp7737a2gr" path="res://Christmas Game Jam/Art/Sprites/UI_Buttons/Levels/levels_pressed.png" id="2_1wv2f"]
+[ext_resource type="Texture2D" uid="uid://cfdplggiva4m" path="res://Christmas Game Jam/Art/Sprites/UI_Buttons/Levels/levels_hovered.png" id="3_5nw7l"]
+
+[node name="Levels" type="TextureButton" unique_id=514018663]
+texture_filter = 1
+offset_left = 187.0
+offset_top = 8.0
+offset_right = 253.0
+offset_bottom = 48.0
+texture_normal = ExtResource("1_jv47j")
+texture_pressed = ExtResource("2_1wv2f")
+texture_hover = ExtResource("3_5nw7l")

@@ -88,6 +88,9 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_ikfg3"]
 radius = 5.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_j8h8q"]
+radius = 30.0
+
 [node name="Dog" type="CharacterBody2D" unique_id=762276420 node_paths=PackedStringArray("anim", "state_machine", "run_state", "eat_state", "idle_state")]
 collision_layer = 4
 collision_mask = 3
@@ -124,10 +127,11 @@ shape = SubResource("CircleShape2D_ikfg3")
 script = ExtResource("2_5fis1")
 initial_state = NodePath("dog_idle")
 
-[node name="dog_run" type="Node" parent="State Machine" unique_id=570888800 node_paths=PackedStringArray("dog", "nav_agent")]
+[node name="dog_run" type="Node" parent="State Machine" unique_id=570888800 node_paths=PackedStringArray("dog", "nav_agent", "interact_area")]
 script = ExtResource("5_mjo0q")
 dog = NodePath("../..")
 nav_agent = NodePath("../../NavigationAgent2D")
+interact_area = NodePath("../../Interact Radius")
 
 [node name="dog_eat" type="Node" parent="State Machine" unique_id=566583415 node_paths=PackedStringArray("dog")]
 script = ExtResource("6_drpe2")
@@ -143,5 +147,12 @@ dog = NodePath("../..")
 wait_time = 0.1
 autostart = true
 ignore_time_scale = true
+
+[node name="Interact Radius" type="Area2D" parent="." unique_id=229339430]
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interact Radius" unique_id=2146306455]
+position = Vector2(0, -12)
+shape = SubResource("CircleShape2D_j8h8q")
 
 [connection signal="timeout" from="Nav Interval" to="State Machine/dog_run" method="_on_nav_interval_timeout"]

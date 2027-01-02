@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dgdyrqrss3epr" path="res://Christmas Game Jam/Scenes/health_component.tscn" id="9_5etrn"]
 [ext_resource type="Script" uid="uid://b3bskw6mtko6p" path="res://Christmas Game Jam/Scripts/Player/player_camera.gd" id="11_w0i7p"]
 [ext_resource type="Texture2D" uid="uid://dtv0c8irmaaqw" path="res://Christmas Game Jam/Art/Sprites/Throw_Meter_Sprite_Sheet.png" id="12_5etrn"]
+[ext_resource type="Texture2D" uid="uid://b3uuiprv7lg1q" path="res://Christmas Game Jam/Art/Textures/light_texture.tres" id="13_5x1xe"]
 
 [sub_resource type="Animation" id="Animation_w0i7p"]
 length = 0.001
@@ -134,11 +135,12 @@ _data = {
 &"throw_meter_charge": SubResource("Animation_1ha5h")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=195425166 node_paths=PackedStringArray("state_machine", "camera")]
+[node name="Player" type="CharacterBody2D" unique_id=195425166 node_paths=PackedStringArray("state_machine", "camera", "light")]
 collision_layer = 2
 script = ExtResource("1_cb4w1")
 state_machine = NodePath("State Machine")
 camera = NodePath("Player Camera")
+light = NodePath("PointLight2D")
 
 [node name="Player Animator" type="Node2D" parent="." unique_id=1343258512 node_paths=PackedStringArray("anim", "state_machine", "sprite", "player")]
 script = ExtResource("2_5etrn")
@@ -194,6 +196,7 @@ shape = SubResource("RectangleShape2D_5x1xe")
 MAX_HEALTH = 3
 
 [node name="Player Camera" type="Camera2D" parent="." unique_id=596994777 node_paths=PackedStringArray("player", "state_machine")]
+position = Vector2(177, 0)
 zoom = Vector2(3, 3)
 limit_smoothed = true
 position_smoothing_enabled = true
@@ -215,6 +218,14 @@ position = Vector2(0, -36)
 texture = ExtResource("12_5etrn")
 hframes = 30
 region_rect = Rect2(0, 0, 32, 32)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=897668165]
+visible = false
+position = Vector2(-9.536743e-07, -0.21875)
+scale = Vector2(1.1875, 1.21875)
+texture = ExtResource("13_5x1xe")
+offset = Vector2(0, -15)
+texture_scale = 0.91
 
 [connection signal="pause_throw_anim" from="State Machine/player_throw" to="Player Animator" method="_on_pause_throw_anim"]
 [connection signal="play_throw_anim" from="State Machine/player_throw" to="Player Animator" method="_on_play_throw_anim"]

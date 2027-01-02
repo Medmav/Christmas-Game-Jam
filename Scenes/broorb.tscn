@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://yagkinfadejo"]
+
+[ext_resource type="Script" uid="uid://diui545jtyepp" path="res://Christmas Game Jam/Scripts/state_machine.gd" id="1_gcl4m"]
+
+[node name="Broorb" type="CharacterBody2D" unique_id=341610375]
+
+[node name="Broorb Animator" type="Node2D" parent="." unique_id=1305128800]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Broorb Animator" unique_id=1567461672]
+
+[node name="Sprite2D" type="Sprite2D" parent="Broorb Animator" unique_id=526043675]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2131216723]
+
+[node name="State_Machine" type="Node" parent="." unique_id=446423195]
+script = ExtResource("1_gcl4m")
+metadata/_custom_type_script = "uid://diui545jtyepp"
+
+[node name="bro_run" type="Node" parent="State_Machine" unique_id=1607381224]
+
+[node name="bro_idle" type="Node" parent="State_Machine" unique_id=234825115]
+
+[node name="orb" type="Node" parent="State_Machine" unique_id=1273012959]

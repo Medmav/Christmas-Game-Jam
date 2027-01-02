@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cg6d2yk466o32"]
+
+[ext_resource type="Script" uid="uid://dx8ricsejqcdi" path="res://Christmas Game Jam/Scripts/Levels/tutorial_level.gd" id="1_4b2wd"]
+[ext_resource type="PackedScene" uid="uid://dj33rouweyjym" path="res://Christmas Game Jam/Art/Tiled_Files/Tiled_Maps/Tutorial_Level.tmx" id="1_cgxdy"]
+[ext_resource type="PackedScene" uid="uid://0441adc5dxd4" path="res://Christmas Game Jam/Scenes/Signs/no_on_sign.tscn" id="2_l1gle"]
+[ext_resource type="PackedScene" uid="uid://d3kpo1gid2uqo" path="res://Christmas Game Jam/Scenes/player.tscn" id="3_4b2wd"]
+[ext_resource type="PackedScene" uid="uid://c6upi8fy1nfsp" path="res://Christmas Game Jam/Scenes/dog.tscn" id="4_r45cb"]
+[ext_resource type="PackedScene" uid="uid://ck2xagw24mx6g" path="res://Christmas Game Jam/Scenes/Menus/fade_transition.tscn" id="6_r45cb"]
+[ext_resource type="PackedScene" uid="uid://c5uq5ky3et4yv" path="res://Christmas Game Jam/Scenes/Menus/pause_menu.tscn" id="7_o038g"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_l1gle"]
+vertices = PackedVector2Array(686.3594, 183.5, 686.6406, 200.5, 632.5, 200.5, 632.5, 183.5, 71.5, 200.5, 11.96875, 200.5, 12.0234375, 183.5, 71.5, 183.5, 632.5, 312.5, 71.5, 312.5, 632.5, 71.5, 71.5, 71.5)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(2, 8, 9, 4), PackedInt32Array(3, 2, 4, 7), PackedInt32Array(10, 3, 7, 11)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(5, 5, 691, 8, 697, 376, 4, 378)])
+source_geometry_mode = 1
+source_geometry_group_name = &"navigation"
+agent_radius = 7.5
+
+[node name="Tutorial Level" type="Node2D" unique_id=1019203153]
+y_sort_enabled = true
+script = ExtResource("1_4b2wd")
+
+[node name="Tutorial_Level" parent="." unique_id=789789982 groups=["navigation"] instance=ExtResource("1_cgxdy")]
+
+[node name="No On Sign" parent="." unique_id=812016660 instance=ExtResource("2_l1gle")]
+position = Vector2(280, 130)
+initial_index = 1
+
+[node name="Player" parent="." unique_id=195425166 instance=ExtResource("3_4b2wd")]
+position = Vector2(48, 207)
+camera_right_limit = 704
+camera_bottom_limit = 384
+
+[node name="Dog" parent="." unique_id=762276420 node_paths=PackedStringArray("player") instance=ExtResource("4_r45cb")]
+position = Vector2(53, 208)
+player = NodePath("../Player")
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=2049950012]
+navigation_polygon = SubResource("NavigationPolygon_l1gle")
+
+[node name="Fade Transition" parent="." unique_id=1964246760 instance=ExtResource("6_r45cb")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=18776755]
+
+[node name="Pause Menu" parent="CanvasLayer" unique_id=717138038 instance=ExtResource("7_o038g")]

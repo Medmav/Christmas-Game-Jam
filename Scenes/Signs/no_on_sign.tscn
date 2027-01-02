@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://0441adc5dxd4"]
+
+[ext_resource type="Script" uid="uid://c473cp83w2h0f" path="res://Christmas Game Jam/Scripts/sign.gd" id="1_glpfl"]
+[ext_resource type="Script" uid="uid://cgi25000j0wyr" path="res://Christmas Game Jam/Scripts/sign_animator.gd" id="2_7xnx4"]
+[ext_resource type="Texture2D" uid="uid://c12e66ae43qcv" path="res://Christmas Game Jam/Art/Sprites/Sign.png" id="3_icwq2"]
+[ext_resource type="Script" uid="uid://clqml5ivl68dh" path="res://Christmas Game Jam/Scripts/sign_state_machine.gd" id="4_awru4"]
+[ext_resource type="Script" uid="uid://bbc8bj8f8xd72" path="res://Christmas Game Jam/Scripts/Words/on-no/no.gd" id="5_7y6dd"]
+[ext_resource type="Script" uid="uid://dwakxmc4bb1d5" path="res://Christmas Game Jam/Scripts/Words/on-no/on.gd" id="6_3na25"]
+[ext_resource type="PackedScene" uid="uid://ce7ygb0lkc301" path="res://Christmas Game Jam/Scenes/text_box.tscn" id="7_muv1r"]
+[ext_resource type="Texture2D" uid="uid://b3uuiprv7lg1q" path="res://Christmas Game Jam/Art/Textures/light_texture.tres" id="8_icl8i"]
+
+[sub_resource type="Animation" id="Animation_w1qt5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sign:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_dqfgo"]
+resource_name = "sign"
+length = 0.083341666
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sign:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_qr4cc"]
+resource_name = "sign_flip"
+length = 0.50000834
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sign:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.4166667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a2hg4"]
+_data = {
+&"RESET": SubResource("Animation_w1qt5"),
+&"sign": SubResource("Animation_dqfgo"),
+&"sign_flip": SubResource("Animation_qr4cc")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vv2d6"]
+size = Vector2(32, 30)
+
+[node name="No On Sign" type="StaticBody2D" unique_id=812016660 node_paths=PackedStringArray("state_machine", "light") groups=["interactables"]]
+collision_layer = 8
+script = ExtResource("1_glpfl")
+state_machine = NodePath("Sign_State_Machine")
+light = NodePath("PointLight2D")
+
+[node name="Sign Animator" type="Node2D" parent="." unique_id=1661251115]
+script = ExtResource("2_7xnx4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sign Animator" unique_id=1848701135]
+libraries/ = SubResource("AnimationLibrary_a2hg4")
+
+[node name="Sign" type="Sprite2D" parent="Sign Animator" unique_id=1796013760]
+texture_filter = 1
+position = Vector2(2, -16)
+texture = ExtResource("3_icwq2")
+hframes = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1457495769]
+position = Vector2(2, -15)
+shape = SubResource("RectangleShape2D_vv2d6")
+
+[node name="Sign_State_Machine" type="Node2D" parent="." unique_id=1382555760 node_paths=PackedStringArray("anim", "switch_sign", "text_box")]
+script = ExtResource("4_awru4")
+anim = NodePath("../Sign Animator/AnimationPlayer")
+switch_sign = NodePath("..")
+text_box = NodePath("../Text Box")
+
+[node name="no" type="Node2D" parent="Sign_State_Machine" unique_id=1528028300 node_paths=PackedStringArray("darkness")]
+script = ExtResource("5_7y6dd")
+darkness = NodePath("CanvasModulate")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="Sign_State_Machine/no" unique_id=253721048]
+visible = false
+color = Color(0, 0, 0, 1)
+
+[node name="on" type="Node2D" parent="Sign_State_Machine" unique_id=1446925058 node_paths=PackedStringArray("darkness")]
+script = ExtResource("6_3na25")
+darkness = NodePath("../no/CanvasModulate")
+
+[node name="Text Box" parent="." unique_id=310468440 instance=ExtResource("7_muv1r")]
+anchors_preset = -1
+anchor_left = -0.012152778
+anchor_top = -0.1095679
+anchor_right = -0.012152778
+anchor_bottom = -0.1095679
+offset_left = -14.0
+offset_top = -71.0
+offset_right = 18.0
+offset_bottom = -33.0
+y_offset = 32
+metadata/_edit_use_anchors_ = true
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1400674410]
+shadow_enabled = true
+texture = ExtResource("8_icl8i")
+offset = Vector2(0, -32)
+texture_scale = 1.41

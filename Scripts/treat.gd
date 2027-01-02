@@ -41,7 +41,7 @@ func _physics_process(delta: float) -> void:
 	bounce_off_walls()
 
 func treat_landed(pos : Vector2):
-	print("treat landed")
+	#print("treat landed")
 	is_treat_landed = true
 	SignalBus.treat_landed.emit(pos)
 		
@@ -64,7 +64,7 @@ func picked_up():
 	var colliding_objects = hitbox.get_overlapping_bodies()
 	for obj in colliding_objects:
 		if obj is Dog_Controller:
-			print("Freeing ball")
+			#print("Freeing ball")
 			SignalBus.treat_picked_up.emit(global_position)
 			queue_free()
 			

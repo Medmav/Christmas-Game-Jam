@@ -1,9 +1,67 @@
 [gd_scene format=3 uid="uid://bc3kbb384g0u2"]
 
-[node name="Main Menu" type="Node2D" unique_id=2093140151]
+[ext_resource type="Script" uid="uid://xpcly33l5x7f" path="res://Christmas Game Jam/Scripts/Menus/main_menu.gd" id="1_fn46g"]
+[ext_resource type="PackedScene" uid="uid://cye3ek2dere27" path="res://Christmas Game Jam/Scenes/Menus/Buttons/play.tscn" id="2_kx0jj"]
+[ext_resource type="Texture2D" uid="uid://bm2u4seluf8gw" path="res://Christmas Game Jam/Art/Sprites/Background.png" id="2_pqvsp"]
+[ext_resource type="PackedScene" uid="uid://ck2xagw24mx6g" path="res://Christmas Game Jam/Scenes/Menus/fade_transition.tscn" id="2_rcwl8"]
+[ext_resource type="PackedScene" uid="uid://dc3v6ufod2d7y" path="res://Christmas Game Jam/Scenes/Menus/Buttons/levels.tscn" id="3_pqvsp"]
+[ext_resource type="PackedScene" uid="uid://cplwxta75ii3n" path="res://Christmas Game Jam/Scenes/Menus/Buttons/exit.tscn" id="4_hulm2"]
 
-[node name="Control" type="Control" parent="." unique_id=134941145]
+[node name="Main Menu" type="Node2D" unique_id=2093140151]
+script = ExtResource("1_fn46g")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1162444409]
+texture_filter = 1
+position = Vector2(594, 326)
+scale = Vector2(24, 24)
+texture = ExtResource("2_pqvsp")
+
+[node name="Button Manager" type="Control" parent="." unique_id=134941145]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 549.0
+offset_top = 231.0
+offset_right = 589.0
+offset_bottom = 271.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Play" parent="Button Manager" unique_id=1097041152 instance=ExtResource("2_kx0jj")]
+custom_minimum_size = Vector2(264, 152)
+layout_mode = 1
+offset_left = 256.0
+offset_top = -190.0
+offset_right = 520.0
+offset_bottom = -38.0
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Levels" parent="Button Manager" unique_id=514018663 instance=ExtResource("3_pqvsp")]
+custom_minimum_size = Vector2(264, 152)
+layout_mode = 0
+offset_left = 237.0
+offset_top = 15.0
+offset_right = 501.0
+offset_bottom = 167.0
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Exit" parent="Button Manager" unique_id=1581573335 instance=ExtResource("4_hulm2")]
+custom_minimum_size = Vector2(264, 152)
+layout_mode = 1
+offset_left = 150.0
+offset_top = 165.0
+offset_right = 414.0
+offset_bottom = 317.0
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Fade Transition" parent="." unique_id=1964246760 instance=ExtResource("2_rcwl8")]
+
+[connection signal="pressed" from="Button Manager/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Button Manager/Levels" to="." method="_on_levels_pressed"]
+[connection signal="pressed" from="Button Manager/Exit" to="." method="_on_exit_pressed"]

@@ -7,6 +7,7 @@ var is_running : bool = false
 #endregion
 @export var state_machine : State_Machine
 @export var camera : Player_Camera
+@export var light : PointLight2D
 
 @export_group("Physics Settings")
 ## Force pushing back on the player when they run and stop pressing the run key
@@ -31,6 +32,8 @@ var is_running : bool = false
 
 func _ready() -> void:
 	camera.set_camera_limits(camera_right_limit, camera_bottom_limit, camera_left_limit, camera_top_limit)
+	SignalBus.light_off.connect(_on_light_off)
+	SignalBus.light_on.connect(_on_light_on)
 
 #region Physics Processes
 ## Applies all necessary functions for typically each state (Bundles physics functions)
@@ -144,4 +147,13 @@ func interact_input(delta : float):
 	if Input.is_action_just_pressed("interact"):
 		pass
 		
+#endregion
+
+#region Signal Listeners
+func _on_light_off():
+	light.visible = true
+	
+func _on_light_on():
+	light.visible = false
+
 #endregion

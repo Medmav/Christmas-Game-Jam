@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://tdeo101yfw66"]
+
+[ext_resource type="Texture2D" uid="uid://qy2iblsi3blc" path="res://Christmas Game Jam/Art/Sprites/UI_Buttons/Resume/resume_normal.png" id="1_juycd"]
+[ext_resource type="Texture2D" uid="uid://eytrspoapkg0" path="res://Christmas Game Jam/Art/Sprites/UI_Buttons/Resume/resume_pressed.png" id="2_65f6q"]
+[ext_resource type="Texture2D" uid="uid://c2bm4ps0m54e1" path="res://Christmas Game Jam/Art/Sprites/UI_Buttons/Resume/resume_hovered.png" id="3_a2iu6"]
+
+[node name="Resume" type="TextureButton" unique_id=770691601]
+texture_filter = 1
+texture_normal = ExtResource("1_juycd")
+texture_pressed = ExtResource("2_65f6q")
+texture_hover = ExtResource("3_a2iu6")
